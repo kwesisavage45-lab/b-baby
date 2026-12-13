@@ -2247,7 +2247,7 @@
 
         .orders-signin-prompt i { font-size: 40px; color: #ddd; margin-bottom: 14px; display: block; }
     </style>
-    <script>if (location.hash.indexOf('type=recovery') > -1) location.replace('reset-password.html' + location.hash);</script>
+    <script>window.pwLink = /type=recovery/.test(location.hash) ? 'ok' : /error_code=otp_expired/.test(location.hash) ? 'expired' : null;</script>
 </head>
 <body>
 
@@ -4027,7 +4027,7 @@ function xmAdminGreet() {
         link.dataset.busy = '1';
         link.textContent = 'Sending...';
         const { error } = await _db.auth.resetPasswordForEmail(email, {
-            redirectTo: new URL('reset-password.html', window.location.href).href
+            redirectTo: new URL('index.html', window.location.href).href
         });
         link.textContent = 'Forgot password?';
         delete link.dataset.busy;
@@ -6750,6 +6750,11 @@ function xmAdminGreet() {
   .xm-admin p{font-size:12px;line-height:1.5}
   .xm-admin a{color:#ffe9c4;font-weight:700}
   .xm-admin button{margin-left:auto;flex:none;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:18px;cursor:pointer}
+  .xm-bye{position:absolute;left:50%;top:50%;width:280px;height:360px;margin:-180px 0 0 -140px}
+  .xm-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffaf6;border:2px solid #d9b98a;border-radius:22px;text-align:center}
+  .xm-face svg{width:150px;height:180px}
+  .xm-face strong{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:30px;color:#b5476b;margin-top:14px}
+  .xm-face small{font-size:13px;color:#7a626a;margin-top:4px}
 </style>
 <div class="xm-overlay" id="xm-popup" role="dialog" aria-modal="true" aria-labelledby="xm-title" style="display:none">
   <div class="xm-card">
@@ -6787,7 +6792,89 @@ function xmAdminGreet() {
     var popup = document.getElementById('xm-popup');
     var seen = false;
     try { seen = sessionStorage.getItem('bbaby_xmas_popup') === '1'; } catch (e) {}
-    function close() { popup.style.display = 'none'; }
+    function close() { popup.style.display = 'none'; resetBye(); }
+
+    // "Maybe later": the card spins into a Christmas tree, says goodbye, then shatters
+    var byeTimers = [];
+    function resetBye() {
+        byeTimers.forEach(clearTimeout);
+        byeTimers = [];
+        var card = popup.querySelector('.xm-card');
+        card.getAnimations && card.getAnimations().forEach(function (a) { if (!a.animationName) a.cancel(); });
+        card.style.display = '';
+        var old = popup.querySelector('.xm-bye');
+        if (old) old.remove();
+        popup.style.opacity = '';
+        popup.dataset.bye = '';
+    }
+    function later(fn, ms) { byeTimers.push(setTimeout(fn, ms)); }
+
+    function farewell() {
+        if (popup.dataset.bye) return;
+        var card = popup.querySelector('.xm-card');
+        if (!card.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return close();
+        popup.dataset.bye = '1';
+        card.animate([
+            { transform: 'perspective(900px) rotateY(0) scale(1)' },
+            { transform: 'perspective(900px) rotateY(810deg) scale(.45)' }
+        ], { duration: 800, easing: 'ease-in', fill: 'forwards' });
+
+        later(function () {
+            card.style.display = 'none';
+            var bye = document.createElement('div');
+            bye.className = 'xm-bye';
+            bye.setAttribute('role', 'status');
+            var face = document.createElement('div');
+            face.className = 'xm-face';
+            face.innerHTML = '<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 14L72 42H62L84 68H70L94 98H6L30 68H16L38 42H28Z" fill="#1f7a4d"/><rect x="43" y="98" width="14" height="16" fill="#8a5a34"/><path d="M50 2l4 9 10 1-7.500 6.500 2.500 10-9-5.500-9 5.500 2.500-10L36 12l10-1z" fill="#e6b84c"/><circle cx="48" cy="40" r="4" fill="#ffd86b"/><circle cx="62" cy="62" r="4.500" fill="#e8b4c2"/><circle cx="37" cy="64" r="4" fill="#ff6b7d"/><circle cx="28" cy="88" r="4.500" fill="#ffd86b"/><circle cx="52" cy="82" r="4" fill="#fff"/><circle cx="73" cy="88" r="4.500" fill="#ff6b7d"/></svg><strong>Happy Shopping!</strong><small>Enjoy the festive season</small>';
+            bye.appendChild(face);
+            popup.appendChild(bye);
+            face.animate([
+                { transform: 'perspective(900px) rotateY(-90deg) scale(.45)' },
+                { transform: 'perspective(900px) rotateY(0) scale(1)' }
+            ], { duration: 500, easing: 'cubic-bezier(.2,1.4,.4,1)' });
+        }, 800);
+
+        later(shatter, 3000);
+    }
+
+    function shatter() {
+        var bye = popup.querySelector('.xm-bye');
+        if (!bye) return close();
+        var face = bye.firstChild, cols = 4, rows = 5;
+        // jittered grid of points, so the glass breaks into uneven triangles
+        var pts = [];
+        for (var y = 0; y <= rows; y++) {
+            pts[y] = [];
+            for (var x = 0; x <= cols; x++) {
+                pts[y][x] = [
+                    x * 100 / cols + (x > 0 && x < cols ? (Math.random() - .5) * 12 : 0),
+                    y * 100 / rows + (y > 0 && y < rows ? (Math.random() - .5) * 10 : 0)
+                ];
+            }
+        }
+        function shard(a, b, c) {
+            var s = face.cloneNode(true);
+            s.style.clipPath = 'polygon(' + [a, b, c].map(function (p) { return p[0] + '% ' + p[1] + '%'; }).join(',') + ')';
+            var cx = (a[0] + b[0] + c[0]) / 3, cy = (a[1] + b[1] + c[1]) / 3;
+            s.style.transformOrigin = cx + '% ' + cy + '%';
+            bye.appendChild(s);
+            s.animate([
+                { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+                { transform: 'translate(' + (cx - 50) * 5 + 'px,' + ((cy - 50) * 4 + 180) + 'px) rotate(' + (Math.random() - .5) * 540 + 'deg)', opacity: 0 }
+            ], { duration: 900 + Math.random() * 300, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'forwards' });
+        }
+        for (var r = 0; r < rows; r++) {
+            for (var k = 0; k < cols; k++) {
+                shard(pts[r][k], pts[r][k + 1], pts[r + 1][k]);
+                shard(pts[r][k + 1], pts[r + 1][k + 1], pts[r + 1][k]);
+            }
+        }
+        face.remove();
+        later(function () { popup.style.transition = 'opacity .35s'; popup.style.opacity = '0'; }, 800);
+        later(close, 1200);
+    }
+
 
     function confetti(x, y) {
         if (!document.body.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -6807,6 +6894,8 @@ function xmAdminGreet() {
     }
 
     function open() {
+        resetBye();
+        popup.style.transition = '';
         popup.style.display = 'flex';
         confetti(innerWidth / 2, innerHeight * .42);
         var num = popup.querySelector('.xm-num'), start = performance.now();
@@ -6833,21 +6922,92 @@ function xmAdminGreet() {
     ribbon.addEventListener('click', open);
     ribbon.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
     popup.querySelector('.xm-baubles').addEventListener('click', function (e) { confetti(e.clientX, e.clientY); });
-    if (!seen) {
+    if (!seen && !window.pwLink) {
         setTimeout(function () {
             open();
             try { sessionStorage.setItem('bbaby_xmas_popup', '1'); } catch (e) {}
         }, 800);
     }
     popup.addEventListener('click', function (e) { if (e.target === popup) close(); });
-    popup.querySelector('.xm-close').addEventListener('click', close);
+    popup.querySelector('.xm-close').addEventListener('click', farewell);
     popup.querySelector('.xm-shop').addEventListener('click', function () {
-        close();
+        if (popup.dataset.bye) return;
+        // open the collection behind the pop-up, so it is ready when the card shatters
         if (typeof goToCollections === 'function') goToCollections();
+        farewell();
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 </script>
 <!-- ===== CHRISTMAS PROMO END ===== -->
+<!-- ===== PASSWORD RESET ===== -->
+<style>
+  .pw-overlay{position:fixed;inset:0;z-index:10002;background:rgba(45,18,28,.6);display:none;align-items:center;justify-content:center;padding:20px}
+  .pw-card{background:#fff;border-radius:20px;border-top:4px solid #d9b98a;padding:28px 24px;width:100%;max-width:380px;max-height:92vh;overflow-y:auto;text-align:center}
+  .pw-card h2{font-size:20px;color:#b5476b;margin-bottom:8px}
+  .pw-card p{font-size:13px;line-height:1.6;color:#777;margin-bottom:16px}
+  .pw-card p.error{color:#e53e3e}
+  .pw-card form{text-align:left}
+  .pw-card label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .pw-card input{width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:16px;margin-bottom:14px;outline:none}
+  .pw-card input:focus{border-color:#b5476b}
+  .pw-card .pw-save{width:100%;padding:13px;border:0;border-radius:10px;background:#b5476b;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  .pw-card .pw-save:disabled{opacity:.6}
+  .pw-card .pw-shut{margin-top:12px;border:0;background:none;color:#b5476b;font-size:13px;font-weight:600;cursor:pointer}
+</style>
+<div class="pw-overlay" id="pw-overlay" role="dialog" aria-modal="true" aria-labelledby="pw-title">
+  <div class="pw-card">
+    <h2 id="pw-title">Reset password</h2>
+    <p id="pw-msg"></p>
+    <form id="pw-form">
+      <label for="pw-new">New password</label>
+      <input type="password" id="pw-new" minlength="8" required autocomplete="new-password">
+      <label for="pw-again">Confirm new password</label>
+      <input type="password" id="pw-again" minlength="8" required autocomplete="new-password">
+      <button type="submit" class="pw-save">Save new password</button>
+    </form>
+    <button type="button" class="pw-shut">Close</button>
+  </div>
+</div>
+<script>
+(function () {
+    var overlay = document.getElementById('pw-overlay'), form = document.getElementById('pw-form'), msg = document.getElementById('pw-msg');
+    var shown = false;
+    function say(text, isError) { msg.textContent = text; msg.className = isError ? 'error' : ''; }
+    function showForm() {
+        if (shown) return;
+        shown = true;
+        say('Choose a new password with at least 8 characters.');
+        overlay.style.display = 'flex';
+    }
+    function showExpired() {
+        form.style.display = 'none';
+        say('This reset link is invalid or has expired. Sign in and tap "Forgot password?" to get a new one.', true);
+        overlay.style.display = 'flex';
+    }
+    overlay.querySelector('.pw-shut').addEventListener('click', function () { overlay.style.display = 'none'; });
+
+    if (window.pwLink === 'expired') showExpired();
+    _db.auth.onAuthStateChange(function (event) { if (event === 'PASSWORD_RECOVERY') showForm(); });
+    if (window.pwLink === 'ok') _db.auth.getSession().then(function (res) { res.data.session ? showForm() : showExpired(); });
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var pw = document.getElementById('pw-new').value;
+        if (pw !== document.getElementById('pw-again').value) return say('The two passwords do not match.', true);
+        var btn = form.querySelector('.pw-save');
+        btn.disabled = true;
+        var res = await _db.auth.updateUser({ password: pw });
+        btn.disabled = false;
+        if (res.error) return say(res.error.message, true);
+        await _db.auth.signOut();
+        form.reset();
+        form.style.display = 'none';
+        say('Your password has been changed. Sign in with your new password.');
+        openAuthModal('login');
+        setTimeout(function () { overlay.style.display = 'none'; }, 2500);
+    });
+})();
+</script>
 </body>
 </html>
