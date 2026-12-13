@@ -2247,10 +2247,15 @@
 
         .orders-signin-prompt i { font-size: 40px; color: #ddd; margin-bottom: 14px; display: block; }
     </style>
+    <script>if (location.hash.indexOf('type=recovery') > -1) location.replace('reset-password.html' + location.hash);</script>
 </head>
 <body>
 
     <!-- Header Navigation -->
+    <!-- Christmas ribbon (delete after the season) -->
+    <div class="xm-ribbon" role="button" tabindex="0" aria-label="Christmas Sales Promo, 30% off. Show details"><div class="xm-track" aria-hidden="true"><span>🎄 Merry Christmas! <b>30% OFF</b> Christmas Sales Promo 🎁 Tap to see</span><span>🎄 Merry Christmas! <b>30% OFF</b> Christmas Sales Promo 🎁 Tap to see</span><span>🎄 Merry Christmas! <b>30% OFF</b> Christmas Sales Promo 🎁 Tap to see</span><span>🎄 Merry Christmas! <b>30% OFF</b> Christmas Sales Promo 🎁 Tap to see</span><span>🎄 Merry Christmas! <b>30% OFF</b> Christmas Sales Promo 🎁 Tap to see</span><span>🎄 Merry Christmas! <b>30% OFF</b> Christmas Sales Promo 🎁 Tap to see</span></div></div>
+    <div class="xm-lights" aria-hidden="true"></div>
+
     <header>
         <div class="header-container">
             <!-- Hamburger (mobile only) -->
@@ -2314,6 +2319,7 @@
             <!-- Promo Banner -->
             <section class="hero-banner">
                 <div class="hero-overlay"></div>
+                <div class="xm-hang" aria-hidden="true"><svg width="30" height="60" viewBox="0 0 30 60"><path d="M15 0V26" stroke="#e6cfa3"/><rect x="10" y="25" width="10" height="7" rx="1.5" fill="#c9a46a"/><circle cx="15" cy="45" r="13" fill="#e8b4c2"/><path d="M8 43a8 8 0 0 1 6-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".75"/></svg><svg width="30" height="90" viewBox="0 0 30 90"><path d="M15 0V56" stroke="#e6cfa3"/><rect x="10" y="55" width="10" height="7" rx="1.5" fill="#c9a46a"/><circle cx="15" cy="75" r="13" fill="#d9b98a"/><path d="M8 73a8 8 0 0 1 6-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".75"/></svg><svg width="62" height="100" viewBox="0 0 62 100"><path d="M31 0V26" stroke="#e6cfa3"/><path d="M31 28L48 52H40L55 70H45L60 90H2L17 70H7L22 52H14Z" fill="#1f7a4d"/><rect x="26" y="90" width="10" height="9" fill="#8a5a34"/><path d="M31 20l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#ffd86b"/><g class="xm-tw"><circle cx="27" cy="49" r="3" fill="#ffd86b"/><circle cx="38" cy="65" r="3" fill="#e8b4c2"/><circle cx="20" cy="77" r="3" fill="#ff6b7d"/><circle cx="42" cy="82" r="3" fill="#fff"/></g></svg><svg width="30" height="96" viewBox="0 0 30 96"><path d="M15 0V62" stroke="#e6cfa3"/><rect x="10" y="61" width="10" height="7" rx="1.5" fill="#c9a46a"/><circle cx="15" cy="81" r="13" fill="#b5476b"/><path d="M8 79a8 8 0 0 1 6-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".75"/></svg><svg width="30" height="64" viewBox="0 0 30 64"><path d="M15 0V30" stroke="#e6cfa3"/><rect x="10" y="29" width="10" height="7" rx="1.5" fill="#c9a46a"/><circle cx="15" cy="49" r="13" fill="#fffaf6"/><path d="M8 47a8 8 0 0 1 6-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".75"/></svg></div>
                 <div class="hero-carousel">
                     <div class="hero-slides" id="hero-slides">
                         <div class="hero-slide active">
@@ -2331,9 +2337,9 @@
                     </div>
                 </div>
                 <div class="hero-text">
-                    <span class="hero-label">New Arrivals</span>
-                    <h2>Fresh Looks,<br>Just In</h2>
-                    <p>Handpicked styles for the modern woman</p>
+                    <span class="hero-label">🎄 Christmas Sale · 30% Off</span>
+                    <h2>Merry<br>Christmas</h2>
+                    <p>Festive styles, now 30% off</p>
                     <button class="hero-shop-btn" onclick="goToCollections()">
                         Shop Now &nbsp;<i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
                     </button>
@@ -3353,6 +3359,13 @@
         <div class="auth-modal">
             <button class="auth-close" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
 
+            <!-- Christmas greeting (delete after the season) -->
+            <div class="xm-greet">
+                <div class="xm-greet-icons" aria-hidden="true"><span>🎄</span><span>🎁</span><span>✨</span></div>
+                <strong>Merry Christmas!</strong>
+                <p>Wishing you joy and love this festive season. Sign in or create an account and enjoy our 30% off Christmas sale.</p>
+            </div>
+
             <div class="auth-brand">
                 <h2>B-BABY <span style="font-weight:300">Collections</span></h2>
                 <p id="auth-brand-sub">Sign in to continue shopping</p>
@@ -3400,6 +3413,9 @@
                                 <i class="fa-solid fa-eye"></i>
                             </button>
                         </div>
+                    </div>
+                    <div style="text-align:right; margin-top:-4px;">
+                        <a href="#" onclick="event.preventDefault(); forgotPassword(this)" style="font-size:13px; font-weight:600; color:var(--primary-color); text-decoration:none;">Forgot password?</a>
                     </div>
                     <div class="auth-field" style="display: flex; align-items: center; gap: 8px; margin-top: 12px;">
                         <input type="checkbox" id="login-remember-me" style="width: 18px; height: 18px; cursor: pointer;">
@@ -3987,6 +4003,38 @@
     <div class="cart-toast" id="cart-toast"></div>
 
     <!-- ===================== PAYSTACK SDK ===================== -->
+    <script>
+// Christmas greeting shown only to signed-in admins, once per visit
+function xmAdminGreet() {
+    try {
+        if (sessionStorage.getItem('bbaby_xmas_admin')) return;
+        sessionStorage.setItem('bbaby_xmas_admin', '1');
+    } catch (e) {}
+    if (document.querySelector('.xm-admin')) return;
+    var c = document.createElement('div');
+    c.className = 'xm-admin';
+    c.innerHTML = '<span style="font-size:30px">🎅</span><div><strong>Merry Christmas, Admin!</strong><p>Have a joyful sales season. <a href="admin.html">Open Dashboard</a></p></div><button type="button" aria-label="Close">&times;</button>';
+    c.querySelector('button').onclick = function () { c.remove(); };
+    document.body.appendChild(c);
+}
+</script>
+    <script>
+    // Emails a password reset link
+    async function forgotPassword(link) {
+        const email = document.getElementById('login-email').value.trim();
+        if (!email) return alert('Type your email above, then tap "Forgot password?"');
+        if (link.dataset.busy) return;
+        link.dataset.busy = '1';
+        link.textContent = 'Sending...';
+        const { error } = await _db.auth.resetPasswordForEmail(email, {
+            redirectTo: new URL('reset-password.html', window.location.href).href
+        });
+        link.textContent = 'Forgot password?';
+        delete link.dataset.busy;
+        if (error) return alert('Could not send the reset email. Please wait a few minutes and try again.');
+        alert('If that email has an account, a reset link is on its way. Check your inbox and spam folder.');
+    }
+</script>
     <script src="https://js.paystack.co/v1/inline.js" onerror="console.error('⚠️ Paystack SDK failed to load — check network/ad-blocker. Payment popup will not work until this loads.')"></script>
 
     <!-- ===================== SUPABASE ===================== -->
@@ -5076,6 +5124,7 @@
             if (isAdminEmail(email)) {
                 document.getElementById('admin-dash-btn').style.display = 'flex';
                 document.getElementById('menu-admin-dash').style.display = 'flex';
+                xmAdminGreet();
             } else {
                 document.getElementById('admin-dash-btn').style.display = 'none';
                 document.getElementById('menu-admin-dash').style.display = 'none';
@@ -6631,5 +6680,174 @@
     });
 })();
 </script>
+<!-- ===== CHRISTMAS PROMO START (delete this block after the season) ===== -->
+<style>
+  .xm-ribbon{background:#b5476b;color:#fff;text-align:center;padding:9px 12px;font-size:13px;font-weight:700;letter-spacing:.3px;line-height:1.4;border-bottom:1px solid #d9b98a}
+  .xm-ribbon b{color:#ffe9c4}
+  .xm-lights{display:flex;justify-content:space-between;padding:0 6px;height:12px;overflow:hidden;background:#fffaf6}
+  .xm-lights i{width:7px;height:9px;border-radius:50%;flex:none;margin-top:1px;background:#d9b98a;box-shadow:0 0 6px currentColor;color:#d9b98a;animation:xm-blink 1.6s infinite}
+  .xm-lights i:nth-child(3n+2){background:#b5476b;color:#b5476b;animation-delay:.5s}
+  .xm-lights i:nth-child(3n){background:#e8b4c2;color:#e8b4c2;animation-delay:1s}
+  @keyframes xm-blink{50%{opacity:.35}}
+  .xm-snow{position:fixed;top:-20px;z-index:140;pointer-events:none;color:#a9cdf0;animation:xm-fall linear infinite}
+  @keyframes xm-fall{to{transform:translate(30px,105vh) rotate(360deg)}}
+  .xm-overlay{position:fixed;inset:0;z-index:10000;background:rgba(45,18,28,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:22px}
+  .xm-card{position:relative;width:100%;max-width:360px;max-height:92vh;overflow-y:auto;text-align:center;background:#fffaf6;color:#3a1f29;border-radius:180px 180px 20px 20px;padding:0 28px 26px;box-shadow:0 30px 70px rgba(45,18,28,.35);animation:xm-pop .45s ease}
+  .xm-card::before{content:"";position:absolute;inset:9px;border:1px solid #d9b98a;border-radius:172px 172px 13px 13px;pointer-events:none}
+  @keyframes xm-pop{from{transform:translateY(24px);opacity:0}}
+  .xm-card *{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+  .xm-baubles{display:block;width:150px;height:96px;margin:0 auto 6px}
+  .xm-card .xm-title{font-family:'Playfair Display',Georgia,serif;font-size:29px;font-weight:400;font-style:italic;color:#b5476b;line-height:1.25}
+  .xm-card .xm-kicker{font-size:10px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:#a9854f;margin:14px 0 2px}
+  .xm-card .xm-big{font-family:'Playfair Display',Georgia,serif;font-size:76px;font-weight:700;line-height:1.05;color:#3a1f29;font-variant-numeric:lining-nums}
+  .xm-card .xm-big small{font-family:inherit;font-size:24px;font-weight:400;color:#b5476b;margin-left:4px}
+  .xm-card p{font-size:13px;line-height:1.7;color:#7a626a;margin:8px 0 18px}
+  .xm-shop{position:relative;width:100%;padding:14px;border:0;border-radius:40px;background:#b5476b;color:#fff;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+  .xm-later{position:relative;margin-top:10px;border:0;background:none;color:#a08b92;font-size:12px;text-decoration:underline;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){.xm-snow{display:none}.xm-lights i,.xm-card{animation:none}}
+  @media (max-width:767px){.hero-banner{height:calc(100vh - 180px) !important;min-height:400px !important}}
+  @media (max-width:420px){.xm-ribbon{font-size:11.5px}}
+  .hero-label{background:#b5476b !important;color:#fff !important;border-radius:20px;padding:5px 12px}
+  .xm-baubles{cursor:pointer;overflow:visible}
+  .xm-b{animation:xm-swing 2.4s ease-in-out infinite alternate;transform-box:view-box}
+  .xm-b1{transform-origin:38px 0}.xm-b2{transform-origin:75px 0;animation-delay:-.8s}.xm-b3{transform-origin:112px 0;animation-delay:-1.6s}
+  @keyframes xm-swing{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
+  .xm-count{display:flex;justify-content:center;gap:8px;margin:0 0 16px;position:relative}
+  .xm-count div{min-width:54px;padding:7px 4px;border-radius:10px;background:#f7e9e4;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#a9854f}
+  .xm-count b{display:block;font-size:19px;color:#b5476b;font-variant-numeric:tabular-nums}
+  .xm-shop{animation:xm-pulse 1.8s infinite;transition:transform .15s}
+  .xm-shop:hover{transform:scale(1.03)} .xm-shop:active{transform:scale(.97)}
+  @keyframes xm-pulse{0%{box-shadow:0 0 0 0 rgba(181,71,107,.55)}70%,100%{box-shadow:0 0 0 14px rgba(181,71,107,0)}}
+  .xm-bit{position:fixed;z-index:10001;width:8px;height:13px;border-radius:2px;pointer-events:none}
+  .xm-gift{position:fixed;right:16px;bottom:110px;z-index:140;width:54px;height:54px;border-radius:50%;border:2px solid #d9b98a;background:#b5476b;font-size:25px;cursor:pointer;box-shadow:0 8px 20px rgba(45,18,28,.3);animation:xm-wiggle 3s infinite}
+  .xm-gift span{position:absolute;top:-8px;right:-12px;background:#fffaf6;color:#b5476b;border-radius:10px;padding:2px 6px;font-size:10px;font-weight:800;border:1px solid #d9b98a}
+  @keyframes xm-wiggle{0%,75%,100%{transform:rotate(0)}80%,90%{transform:rotate(-14deg)}85%,95%{transform:rotate(14deg)}}
+  .xm-ribbon{overflow:hidden;white-space:nowrap;padding-left:0;padding-right:0;cursor:pointer}
+  .xm-track{display:inline-flex;animation:xm-scroll 18s linear infinite}
+  .xm-track span{padding:0 22px}
+  @keyframes xm-scroll{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.xm-snow,.xm-bit{display:none}.xm-b,.xm-shop,.xm-gift,.xm-track{animation:none}}
+  .xm-greet{text-align:center;background:linear-gradient(135deg,#b5476b,#6e2440);border:1px solid #d9b98a;border-radius:14px;padding:14px 16px;margin:22px 0 18px;color:#fff}
+  .xm-greet strong{display:block;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:24px;color:#ffe9c4;line-height:1.3}
+  .xm-greet p{font-size:12px;line-height:1.6;margin-top:4px}
+  .xm-greet-icons span{display:inline-block;margin:0 4px;font-size:18px;animation:xm-bounce 1.4s ease-in-out infinite}
+  .xm-greet-icons span:nth-child(2){animation-delay:.2s}
+  .xm-greet-icons span:nth-child(3){animation-delay:.4s}
+  @keyframes xm-bounce{50%{transform:translateY(-5px)}}
+  @media (prefers-reduced-motion:reduce){.xm-greet-icons span{animation:none}}
+  .xm-hang{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none;padding:0 6px}
+  .xm-hang svg{transform-origin:50% 0;animation:xm-sway 2.8s ease-in-out infinite alternate;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+  .xm-hang svg:nth-child(2n){animation-delay:-1.4s}
+  .xm-hang svg:nth-child(3){animation-duration:3.6s}
+  .xm-tw{animation:xm-blink 1.4s infinite}
+  @keyframes xm-sway{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}
+  @media (prefers-reduced-motion:reduce){.xm-hang svg,.xm-tw{animation:none}}
+  #admin-dash-btn{background:linear-gradient(135deg,#b5476b,#6e2440) !important;border:1px solid #d9b98a}
+  #admin-dash-btn::after,#menu-admin-dash::after{content:"🎄";margin-left:6px}
+  #menu-admin-dash{background:#fce8ef;border:1px solid #d9b98a;border-radius:12px}
+  .xm-admin{position:fixed;left:50%;transform:translateX(-50%);top:14px;z-index:9000;width:calc(100% - 28px);max-width:420px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#b5476b,#6e2440);border:1px solid #d9b98a;color:#fff;box-shadow:0 14px 34px rgba(45,18,28,.35)}
+  .xm-admin strong{display:block;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:19px;color:#ffe9c4}
+  .xm-admin p{font-size:12px;line-height:1.5}
+  .xm-admin a{color:#ffe9c4;font-weight:700}
+  .xm-admin button{margin-left:auto;flex:none;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:18px;cursor:pointer}
+</style>
+<div class="xm-overlay" id="xm-popup" role="dialog" aria-modal="true" aria-labelledby="xm-title" style="display:none">
+  <div class="xm-card">
+    <svg class="xm-baubles" viewBox="0 0 150 96" aria-hidden="true">
+      <g class="xm-b xm-b1"><path d="M38 0V44" stroke="#c9a46a"/><rect x="33" y="42" width="10" height="7" rx="1.5" fill="#c9a46a"/><circle cx="38" cy="62" r="14" fill="#e8b4c2"/><path d="M30 60a9 9 0 0 1 7-8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></g>
+      <g class="xm-b xm-b2"><path d="M75 0V58" stroke="#c9a46a"/><rect x="70" y="56" width="10" height="7" rx="1.5" fill="#c9a46a"/><circle cx="75" cy="78" r="16" fill="#b5476b"/><path d="M67 76a9 9 0 0 1 7-8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></g>
+      <g class="xm-b xm-b3"><path d="M112 0V36" stroke="#c9a46a"/><rect x="107" y="34" width="10" height="7" rx="1.5" fill="#c9a46a"/><circle cx="112" cy="53" r="13" fill="#d9b98a"/><path d="M104 51a9 9 0 0 1 7-8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></g>
+    </svg>
+    <div class="xm-title" id="xm-title">Merry Christmas</div>
+    <div class="xm-kicker">Christmas Sales Promo</div>
+    <div class="xm-big"><span class="xm-num">30</span>%<small>off</small></div>
+    <p>Our prices have reduced by 30% this festive season. A little gift from B-BABY to you.</p>
+    <div class="xm-count" aria-label="Time left until Christmas">
+      <div><b data-u="d">0</b>Days</div><div><b data-u="h">0</b>Hours</div><div><b data-u="m">0</b>Mins</div><div><b data-u="s">0</b>Secs</div>
+    </div>
+    <button class="xm-shop" type="button">Shop the Sale</button>
+    <button class="xm-close xm-later" type="button">Maybe later</button>
+  </div>
+</div>
+<button class="xm-gift" type="button" aria-label="Show the Christmas offer">🎁<span>-30%</span></button>
+<script>
+(function () {
+    var lights = document.querySelector('.xm-lights');
+    for (var i = 0; i < 40; i++) lights.appendChild(document.createElement('i'));
+
+    for (var j = 0; j < 18; j++) {
+        var f = document.createElement('span');
+        f.className = 'xm-snow';
+        f.textContent = ['❄', '✨', '🎈'][j % 3];
+        f.setAttribute('aria-hidden', 'true');
+        f.style.cssText = 'left:' + Math.random() * 96 + 'vw;font-size:' + (9 + Math.random() * 11) + 'px;animation-duration:' + (9 + Math.random() * 10) + 's;animation-delay:-' + Math.random() * 15 + 's';
+        document.body.appendChild(f);
+    }
+
+    var popup = document.getElementById('xm-popup');
+    var seen = false;
+    try { seen = sessionStorage.getItem('bbaby_xmas_popup') === '1'; } catch (e) {}
+    function close() { popup.style.display = 'none'; }
+
+    function confetti(x, y) {
+        if (!document.body.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var colors = ['#b5476b', '#d9b98a', '#e8b4c2', '#ffffff', '#6e2440'];
+        for (var i = 0; i < 70; i++) (function (i) {
+            var c = document.createElement('i');
+            c.className = 'xm-bit';
+            c.style.cssText = 'left:' + x + 'px;top:' + y + 'px;background:' + colors[i % colors.length];
+            document.body.appendChild(c);
+            var dx = (Math.random() - .5) * 360, up = -(80 + Math.random() * 220);
+            c.animate([
+                { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+                { transform: 'translate(' + dx * .7 + 'px,' + up + 'px) rotate(360deg)', opacity: 1, offset: .4 },
+                { transform: 'translate(' + dx + 'px,' + (up + 420) + 'px) rotate(900deg)', opacity: 0 }
+            ], { duration: 1400 + Math.random() * 900, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = function () { c.remove(); };
+        })(i);
+    }
+
+    function open() {
+        popup.style.display = 'flex';
+        confetti(innerWidth / 2, innerHeight * .42);
+        var num = popup.querySelector('.xm-num'), start = performance.now();
+        (function step(t) {
+            var k = Math.max(0, Math.min(1, (t - start) / 900));
+            num.textContent = Math.round(30 * k);
+            if (k < 1) requestAnimationFrame(step);
+        })(start);
+    }
+
+    // Countdown to 25 December 2026, Ghana time (GMT). Hides itself once Christmas arrives.
+    var xmasDay = Date.UTC(2026, 11, 25);
+    function tick() {
+        var left = Math.floor((xmasDay - Date.now()) / 1000);
+        if (left <= 0) { popup.querySelector('.xm-count').style.display = 'none'; return; }
+        var v = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
+        for (var u in v) popup.querySelector('[data-u="' + u + '"]').textContent = v[u];
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    document.querySelector('.xm-gift').addEventListener('click', open);
+    var ribbon = document.querySelector('.xm-ribbon');
+    ribbon.addEventListener('click', open);
+    ribbon.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+    popup.querySelector('.xm-baubles').addEventListener('click', function (e) { confetti(e.clientX, e.clientY); });
+    if (!seen) {
+        setTimeout(function () {
+            open();
+            try { sessionStorage.setItem('bbaby_xmas_popup', '1'); } catch (e) {}
+        }, 800);
+    }
+    popup.addEventListener('click', function (e) { if (e.target === popup) close(); });
+    popup.querySelector('.xm-close').addEventListener('click', close);
+    popup.querySelector('.xm-shop').addEventListener('click', function () {
+        close();
+        if (typeof goToCollections === 'function') goToCollections();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+<!-- ===== CHRISTMAS PROMO END ===== -->
 </body>
 </html>
